@@ -181,8 +181,17 @@ export async function preferencesFor(client, work) {
   const key = `prefs:${client}:${hash(work)}:${hash(standing.map((s) => s.id).join(','))}`;
   const cached = await cacheGet(key);
   if (cached) return cached;
-  const { picks, ai } = await relevantPreferences(work, standing);
-  const result = { prefs: picks.map(({ j, reason }) => ({ ...standing[j], why: reason })), ai, total: standing.length };
+  // Brand identity rules (logo, colours, fonts, tone, imagery) apply to almost
+  // all creative work, so they always go in. The model picks among the rest.
+  const ALWAYS = new Set(['brand', 'logo', 'colour', 'typography', 'tone', 'imagery']);
+  const fixed = standing.filter((pt) => ALWAYS.has(pt.topic));
+  const rest = standing.filter((pt) => !ALWAYS.has(pt.topic));
+  const { picks, ai } = await relevantPreferences(work, rest);
+  const prefs = [
+    ...fixed.map((pt) => ({ ...pt, why: 'Brand rule' })),
+    ...picks.map(({ j, reason }) => ({ ...rest[j], why: reason })),
+  ];
+  const result = { prefs, ai, total: standing.length };
   await cacheSet(key, result);
   return result;
 }

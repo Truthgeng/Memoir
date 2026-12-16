@@ -64,8 +64,11 @@ export function guessTopic(text) {
   return 'other';
 }
 
+// Brand identity is always a standing rule, whatever the model says.
+export const BRAND_RULE = /\bour (?:brand|logo|font|typeface|colou?rs?|palette|tone|voice)\b|\bbrand (?:colou?rs?|green|blue|red|yellow|orange|purple|pink|black|font|typeface|palette|guide(?:lines)?)\b|#[0-9a-f]{6}\b/i;
+
 function rulesExtract(text) {
-  return splitPoints(text).slice(0, 15).map((t) => ({ text: t, kind: STANDING.test(t) ? 'standing' : 'request', topic: guessTopic(t) }));
+  return splitPoints(text).slice(0, 15).map((t) => ({ text: t, kind: STANDING.test(t) || BRAND_RULE.test(t) ? 'standing' : 'request', topic: guessTopic(t) }));
 }
 
 /**
@@ -90,7 +93,7 @@ Return {"points":[{"text":"...","kind":"request","topic":"logo"}]}. Return {"poi
     const points = (out.points || [])
       .map((p) => ({
         text: clean(p.text).slice(0, 400),
-        kind: p.kind === 'standing' ? 'standing' : 'request',
+        kind: p.kind === 'standing' || BRAND_RULE.test(p.text || '') ? 'standing' : 'request',
         topic: TOPICS.includes(p.topic) ? p.topic : guessTopic(p.text || ''),
       }))
       .filter((p) => p.text.length >= 4)
