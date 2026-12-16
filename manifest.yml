@@ -1,7 +1,7 @@
 modules:
   rovo:agent:
     - key: client-memory-agent
-      name: Client Memory
+      name: Memoir
       description: Remembers everything each client told your team, briefs new work
         with what they always ask for, and catches feedback that contradicts or
         repeats earlier feedback.
@@ -106,7 +106,7 @@ modules:
 
   jira:issuePanel:
     - key: client-memory-panel
-      title: Client Memory
+      title: Memoir
       resource: panel
       render: native
       resolver:
@@ -115,7 +115,7 @@ modules:
 
   jira:projectPage:
     - key: client-memory-profile
-      title: Client Memory
+      title: Memoir
       resource: profile
       render: native
       resolver:

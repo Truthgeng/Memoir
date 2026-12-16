@@ -20,7 +20,7 @@ function jira(path, opts = {}, asUser) {
   if ((m = u.pathname.match(/^\/rest\/api\/3\/issue\/([^/]+)\/comment\/([^/]+)$/))) return res(200, db.comments[m[1]].find((c) => c.id === m[2]));
   if ((m = u.pathname.match(/^\/rest\/api\/3\/issue\/([^/]+)\/comment$/))) {
     if (opts.method === 'POST') {
-      const c = { id: String(++db.cseq), body: JSON.parse(opts.body).body, author: { displayName: 'Client Memory' }, created: new Date().toISOString() };
+      const c = { id: String(++db.cseq), body: JSON.parse(opts.body).body, author: { displayName: 'Memoir' }, created: new Date().toISOString() };
       (db.comments[m[1]] = db.comments[m[1]] || []).push(c);
       db.posted.push({ key: m[1], body: c.body });
       return res(201, c);

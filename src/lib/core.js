@@ -1,4 +1,4 @@
-// Client Memory's main logic.
+// Memoir's main logic.
 // A client is a Jira project. Feedback comes from Jira comments marked as
 // client feedback, from Confluence pages labelled client-<project key>, and
 // from feedback pasted in by hand.
@@ -93,7 +93,7 @@ function whereSaid(f) {
 export function flagsComment(name, flags) {
   const contradictions = flags.filter((f) => f.type === 'contradicts');
   const repeats = flags.filter((f) => f.type === 'repeats');
-  const blocks = [p(strong(`Client Memory: check this feedback from ${name} before you start.`))];
+  const blocks = [p(strong(`Memoir: check this feedback from ${name} before you start.`))];
   if (contradictions.length) {
     blocks.push(p(strong('Goes against what they said before')));
     blocks.push(bullets(contradictions.map((f) => {
@@ -111,7 +111,7 @@ export function flagsComment(name, flags) {
       return parts;
     })));
   }
-  if (contradictions.length) blocks.push(p(em('Confirm with the client which version stands, then choose it in the Client Memory panel on this issue.')));
+  if (contradictions.length) blocks.push(p(em('Confirm with the client which version stands, then choose it in the Memoir panel on this issue.')));
   return doc(panel(contradictions.length ? 'warning' : 'note', ...blocks));
 }
 
@@ -197,7 +197,7 @@ export async function briefNewIssue(issueKey) {
   if (!prefs.length) return { posted: false };
   const name = await clientName(client);
   const body = doc(panel('info',
-    p(strong(`Client Memory: what ${name} always asks for`)),
+    p(strong(`Memoir: what ${name} always asks for`)),
     bullets(prefs.slice(0, 10).map((pt) => {
       const parts = [txt(pt.text)];
       const from = [pt.issueKey, day(pt.saidAt)].filter(Boolean).join(', ');
@@ -205,7 +205,7 @@ export async function briefNewIssue(issueKey) {
       if (pt.source?.url) parts.push(txt(' '), link('source', pt.source.url));
       return parts;
     })),
-    p(em('Open the Client Memory panel on this issue to tick these off before sending the work.')),
+    p(em('Open the Memoir panel on this issue to tick these off before sending the work.')),
   ));
   await addComment(issueKey, body);
   await cacheSet(`briefed:${issueKey}`, true);

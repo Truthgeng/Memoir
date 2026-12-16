@@ -1,8 +1,8 @@
 {
-  "name": "client-memory",
+  "name": "memoir",
   "version": "1.0.0",
   "private": true,
-  "description": "Client Memory: a Forge app and Rovo agent that remembers everything each client told your team and catches feedback that contradicts or repeats it.",
+  "description": "Memoir: a Forge app and Rovo agent that remembers everything each client told your team and catches feedback that contradicts or repeats it.",
   "license": "MIT",
   "scripts": {
     "test": "node tests/run.mjs",

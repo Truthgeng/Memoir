@@ -45,7 +45,7 @@ async function askJson(system, user, maxTokens = 900) {
   return JSON.parse(text.slice(start, end + 1));
 }
 
-const warn = (what, e) => console.warn(`[client-memory] ${what}: AI unavailable, using rules (${e?.message || e})`);
+const warn = (what, e) => console.warn(`[memoir] ${what}: AI unavailable, using rules (${e?.message || e})`);
 
 // ---------- 1. Turn raw client feedback into points ----------
 

@@ -8,7 +8,7 @@ import { getComment, getIssue, getPage, addComment, userCanSeeIssue } from './li
 import { listPoints, listClients, updatePoint, deletePoint } from './lib/store';
 import { rankPoints } from './lib/match';
 
-const log = (...a) => console.log('[client-memory]', ...a);
+const log = (...a) => console.log('[memoir]', ...a);
 
 // ======================= Product event triggers =======================
 

@@ -49,7 +49,7 @@ function DraftCheck({ clientName }) {
   };
   return (
     <Stack space="space.150">
-      <Text>{`Paste a script, storyboard notes, a plan or a brief. Client Memory checks it against everything ${clientName} has asked for, before the client sees it.`}</Text>
+      <Text>{`Paste a script, storyboard notes, a plan or a brief. Memoir checks it against everything ${clientName} has asked for, before the client sees it.`}</Text>
       <TextArea value={text} onChange={(e) => setText(e.target.value)} minimumRows={5} placeholder="e.g. 30s vertical video. Opens on a 5 second slow pan, stock coffee shots, white logo on the end card, upbeat track..." />
       <Inline><Button appearance="primary" onClick={run} isDisabled={busy || text.trim().length < 8}>{busy ? 'Checking...' : 'Check draft'}</Button></Inline>
       {res?.error ? <SectionMessage appearance="error"><Text>{res.error}</Text></SectionMessage> : null}
@@ -120,7 +120,7 @@ function App() {
     setBusyId(null);
   };
 
-  if (!data) return <Box xcss={pageBox}><Inline space="space.100"><Spinner size="small" label="Loading" /><Text>Loading client memory...</Text></Inline></Box>;
+  if (!data) return <Box xcss={pageBox}><Inline space="space.100"><Spinner size="small" label="Loading" /><Text>Loading what this client said...</Text></Inline></Box>;
   if (data.error) return <Box xcss={pageBox}><SectionMessage appearance="error"><Text>{data.error}</Text></SectionMessage></Box>;
 
   const { clientName, standing, byTopic, recent, replaced, openFlags, stats } = data;
@@ -153,7 +153,7 @@ function App() {
       <Box xcss={pageBox}>
         <Stack space="space.200">
           <EmptyState
-            header={`Client Memory has nothing on ${clientName} yet`}
+            header={`Memoir has nothing on ${clientName} yet`}
             description='Start any comment with "Client:" or "Round 2:" and paste what the client said. Or read the feedback already in this project.'
             primaryAction={<Button appearance="primary" onClick={scan} isDisabled={job?.running}>Read existing feedback</Button>}
             secondaryAction={<Button onClick={seed} isDisabled={job?.running}>Add a sample client history</Button>}
@@ -186,7 +186,7 @@ function App() {
     <Box xcss={pageBox}>
       <Stack space="space.300">
         <Stack space="space.100">
-          <Heading size="large">{`Client Memory: ${clientName}`}</Heading>
+          <Heading size="large">{`Memoir: ${clientName}`}</Heading>
           <Text>Everything this client has told the team, in one place. New tasks start with what they always ask for, and new feedback is checked against what they said before.</Text>
         </Stack>
 
@@ -302,9 +302,9 @@ function App() {
           <TabPanel>
             <Box xcss={pad}>
               <Stack space="space.150">
-                <Text><Strong>In Jira:</Strong> start a comment with "Client:", "Client feedback:", "Feedback:" or "Round 2:" and paste what the client said, or add #client anywhere in the comment. You can also paste an email into the Client Memory panel on any issue.</Text>
+                <Text><Strong>In Jira:</Strong> start a comment with "Client:", "Client feedback:", "Feedback:" or "Round 2:" and paste what the client said, or add #client anywhere in the comment. You can also paste an email into the Memoir panel on any issue.</Text>
                 <Text><Strong>In Confluence:</Strong> add the label <Strong>{`client-${data.client.toLowerCase()}`}</Strong> to a brief or brand guide page. It is read as feedback from this client.</Text>
-                <Text><Strong>Each Jira project is one client.</Strong> Client Memory sorts each point into things they always want and one-off requests, and checks every new point against what they said before.</Text>
+                <Text><Strong>Each Jira project is one client.</Strong> Memoir sorts each point into things they always want and one-off requests, and checks every new point against what they said before.</Text>
                 {setupButtons}
                 {jobMessage}
               </Stack>

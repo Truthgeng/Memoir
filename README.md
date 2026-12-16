@@ -1,12 +1,12 @@
-# Client Memory
+# Memoir
 
-**Proofing tools collect client feedback. Client Memory remembers it.**
+**Proofing tools collect client feedback. Memoir remembers it.**
 
 Every agency, studio and in-house creative team knows this loop. Round 1, the client asks for a bigger logo. Round 3, they say the logo is too big. Two months later a new designer joins the account and uses the white logo the client said never to use. The client asks for captions again, because last time nobody remembered.
 
 The feedback was written down. It was just scattered across dozens of Jira comments and nobody had time to reread them.
 
-Client Memory is an Atlassian Forge app with a Rovo agent. It reads client feedback where the team already logs it, keeps a running memory per client, and puts the right part of it in front of the team at the moment they need it.
+Memoir is an Atlassian Forge app with a Rovo agent. It reads client feedback where the team already logs it, keeps a running memory per client, and puts the right part of it in front of the team at the moment they need it.
 
 Built for **Codegeist 2026: Build with Context. Ship with Confidence.**
 
@@ -16,19 +16,19 @@ Built for **Codegeist 2026: Build with Context. Ship with Confidence.**
 - **Always**: standing preferences ("never use the white logo", "captions on every video")
 - **One-off**: requests about one deliverable ("first 3 seconds faster")
 
-**Catches a change of mind.** When new feedback goes against something the client said before, Client Memory comments on the issue with both versions, the dates and a link to the earlier feedback. The account manager confirms with the client and settles it in one click: *client changed their mind*, *earlier one still stands*, or *both apply*. The old point is kept in the history either way.
+**Catches a change of mind.** When new feedback goes against something the client said before, Memoir comments on the issue with both versions, the dates and a link to the earlier feedback. The account manager confirms with the client and settles it in one click: *client changed their mind*, *earlier one still stands*, or *both apply*. The old point is kept in the history either way.
 
 **Catches requests that were missed.** When the client asks for something they already asked for, the app flags it as a repeat, because it means the team missed it the first time.
 
 **Briefs every new task.** When a deliverable is created, the app comments with the client's standing preferences that apply to it. A print poster gets the brand colour and logo rules, not the caption rule for videos.
 
-**Checklist before sending.** The Client Memory panel on each issue shows those preferences as a checklist to tick before the work goes to the client, plus all feedback on this deliverable grouped by round.
+**Checklist before sending.** The Memoir panel on each issue shows those preferences as a checklist to tick before the work goes to the client, plus all feedback on this deliverable grouped by round.
 
 **Checks a draft before the client sees it.** Paste a script, storyboard notes or a brief on the client's page and the app lists what breaks the client's feedback, quoting their exact words.
 
-**One page per client.** Each Jira project gets a Client Memory page: what they always want, grouped by topic, clashes waiting for a decision, the full history, and how often the app caught a change of mind or a repeat request.
+**One page per client.** Each Jira project gets a Memoir page: what they always want, grouped by topic, clashes waiting for a decision, the full history, and how often the app caught a change of mind or a repeat request.
 
-**Rovo agent.** Ask the Client Memory agent:
+**Rovo agent.** Ask the Memoir agent:
 - "What does Northwind always ask for?"
 - "What did they say about the logo?"
 - "Check this script against the client's feedback"
@@ -38,7 +38,7 @@ Built for **Codegeist 2026: Build with Context. Ship with Confidence.**
 ## Try it in two minutes
 
 1. Install the app and open any Jira project.
-2. Open **Client Memory** in the project sidebar and click **Add a sample client history**. It creates three deliverables for a fictional coffee brand, with feedback across several weeks.
+2. Open **Memoir** in the project sidebar and click **Add a sample client history**. It creates three deliverables for a fictional coffee brand, with feedback across several weeks.
 3. Open the newest one, *Autumn launch: 30s TikTok video*. The app has already:
    - briefed it with what the client always asks for
    - caught that the client now wants a smaller logo, after asking for a bigger one
@@ -69,7 +69,7 @@ Draft text ──► client's preferences + related requests ─► Claude: brea
 
 | Module | Used for |
 | --- | --- |
-| `rovo:agent` + 5 `action`s | Client Memory agent |
+| `rovo:agent` + 5 `action`s | Memoir agent |
 | `jira:issuePanel` | Checklist, feedback by round, clashes, log feedback |
 | `jira:projectPage` | Client page |
 | `trigger` | Issue created, comment added or edited, Confluence page created or edited |
