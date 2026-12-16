@@ -81,6 +81,8 @@ export async function logFeedback({ client, text, issueKey, issueSummary, logged
   return { added, flags, round: roundNo, ai: aiExtract && aiCompare };
 }
 
+const noDot = (t) => String(t || '').replace(/[.!?]+$/, '');
+
 function whereSaid(f) {
   const bits = [];
   if (f.earlierIssueKey) bits.push(f.earlierIssueKey);
@@ -97,7 +99,7 @@ export function flagsComment(name, flags) {
   if (contradictions.length) {
     blocks.push(p(strong('Goes against what they said before')));
     blocks.push(bullets(contradictions.map((f) => {
-      const parts = [txt(`Now: "${f.pointText}". Before (${whereSaid(f)}): "${f.earlierText}".`)];
+      const parts = [txt(`Now: "${noDot(f.pointText)}". Before (${whereSaid(f)}): "${noDot(f.earlierText)}".`)];
       if (f.reason) parts.push(txt(` ${f.reason}`));
       if (f.earlierUrl) parts.push(txt(' '), link('See earlier feedback', f.earlierUrl));
       return parts;
@@ -106,7 +108,7 @@ export function flagsComment(name, flags) {
   if (repeats.length) {
     blocks.push(p(strong('Asked for again (it may have been missed)')));
     blocks.push(bullets(repeats.map((f) => {
-      const parts = [txt(`"${f.pointText}". First asked ${whereSaid(f)}.`)];
+      const parts = [txt(`"${noDot(f.pointText)}". First asked ${whereSaid(f)}.`)];
       if (f.earlierUrl) parts.push(txt(' '), link('See earlier feedback', f.earlierUrl));
       return parts;
     })));
@@ -175,12 +177,18 @@ export async function processPage(page, { base, labels } = {}) {
 // ---------- new tasks ----------
 
 /** The client's standing preferences that matter for this piece of work. */
-export async function preferencesFor(client, work) {
+export async function preferencesFor(client, work, { useAi = true } = {}) {
   const standing = (await listPoints(client, { currentOnly: true })).filter((pt) => pt.kind === 'standing');
   if (!standing.length) return { prefs: [], ai: true, total: 0 };
   const key = `prefs:${client}:${hash(work)}:${hash(standing.map((s) => s.id).join(','))}`;
   const cached = await cacheGet(key);
   if (cached) return cached;
+  if (!useAi) {
+    // Fast path for the panel: show every standing rule, brand rules first,
+    // without waiting for the model. The brief comment uses the AI version.
+    const order = (pt) => (['brand', 'logo', 'colour', 'typography', 'tone', 'imagery'].includes(pt.topic) ? 0 : 1);
+    return { prefs: [...standing].sort((a, b) => order(a) - order(b)), ai: false, total: standing.length };
+  }
   // Brand identity rules (logo, colours, fonts, tone, imagery) apply to almost
   // all creative work, so they always go in. The model picks among the rest.
   const ALWAYS = new Set(['brand', 'logo', 'colour', 'typography', 'tone', 'imagery']);
@@ -229,7 +237,7 @@ export async function issueView(issueKey) {
   const [name, all, flags, ticks] = await Promise.all([
     clientName(client), listPoints(client), getFlags(client, issueKey), cacheGet(`ticks:${issueKey}`),
   ]);
-  const { prefs, ai } = await preferencesFor(client, issueText(issue));
+  const { prefs, ai } = await preferencesFor(client, issueText(issue), { useAi: false });
   const onIssue = all.filter((pt) => pt.issueKey === issueKey).sort((a, b) => (a.saidAt || '').localeCompare(b.saidAt || ''));
   const rounds = [];
   for (const pt of onIssue) {
@@ -305,6 +313,7 @@ export async function checkAgainstClient(client, draft) {
   const { results, ai } = await checkDraft(draft, pool);
   return {
     breaks: results.filter((r) => r.verdict === 'breaks').map((r) => ({ ...pool[r.j], why: r.reason })),
+    missing: results.filter((r) => r.verdict === 'missing').map((r) => ({ ...pool[r.j], why: r.reason })),
     follows: results.filter((r) => r.verdict === 'follows').map((r) => ({ ...pool[r.j], why: r.reason })),
     checked: pool.length,
     ai,

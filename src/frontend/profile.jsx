@@ -50,13 +50,13 @@ function DraftCheck({ clientName }) {
   return (
     <Stack space="space.150">
       <Text>{`Paste a script, storyboard notes, a plan or a brief. Memoir checks it against everything ${clientName} has asked for, before the client sees it.`}</Text>
-      <TextArea value={text} onChange={(e) => setText(e.target.value)} minimumRows={5} placeholder="e.g. 30s vertical video. Opens on a 5 second slow pan, stock coffee shots, white logo on the end card, upbeat track..." />
+      <TextArea onChange={(e) => setText(e.target.value)} minimumRows={5} placeholder="e.g. 30s vertical video. Opens on a 5 second slow pan, stock coffee shots, white logo on the end card, upbeat track..." />
       <Inline><Button appearance="primary" onClick={run} isDisabled={busy || text.trim().length < 8}>{busy ? 'Checking...' : 'Check draft'}</Button></Inline>
       {res?.error ? <SectionMessage appearance="error"><Text>{res.error}</Text></SectionMessage> : null}
       {res && !res.error ? (
         <Stack space="space.100">
           {res.breaks.length ? (
-            <SectionMessage appearance="warning" title={`${res.breaks.length} thing${res.breaks.length > 1 ? 's' : ''} the client won't like`}><Text>Fix these before sending.</Text></SectionMessage>
+            <SectionMessage appearance="warning" title={`${res.breaks.length} thing${res.breaks.length > 1 ? 's' : ''} the client won't like`}><Text>{`Fix these before sending.${res.missing?.length ? ` ${res.missing.length} more of their rules aren't mentioned yet.` : ''}`}</Text></SectionMessage>
           ) : (
             <SectionMessage appearance="success" title="Nothing goes against the client's feedback"><Text>{`Checked against ${res.checked} things they asked for.`}</Text></SectionMessage>
           )}
@@ -65,6 +65,15 @@ function DraftCheck({ clientName }) {
               <Stack space="space.075">
                 <Inline space="space.100" alignBlock="center"><Lozenge appearance="removed" isBold>Breaks</Lozenge><Source pt={pt} /></Inline>
                 <Text><Strong>{pt.text}</Strong></Text>
+                {pt.why ? <Text size="small">{pt.why}</Text> : null}
+              </Stack>
+            </Box>
+          ))}
+          {res.missing?.map((pt) => (
+            <Box key={pt.id} xcss={card}>
+              <Stack space="space.075">
+                <Inline space="space.100" alignBlock="center"><Lozenge appearance="inprogress">Not mentioned</Lozenge><Source pt={pt} /></Inline>
+                <Text>{pt.text}</Text>
                 {pt.why ? <Text size="small">{pt.why}</Text> : null}
               </Stack>
             </Box>

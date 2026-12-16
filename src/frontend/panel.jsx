@@ -62,6 +62,7 @@ function App() {
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [ticks, setTicks] = useState([]);
+  const [boxKey, setBoxKey] = useState(0);
 
   const load = async () => {
     const v = await invoke('panel:view');
@@ -75,7 +76,7 @@ function App() {
     const r = await invoke('panel:log', { text: draft });
     setSaving(false);
     setResult(r);
-    if (!r.error) { setDraft(''); load(); }
+    if (!r.error) { setDraft(''); setBoxKey((k) => k + 1); load(); }
   };
 
   const resolve = async (idx, choice) => {
@@ -155,7 +156,7 @@ function App() {
         <Heading size="xsmall">Log client feedback</Heading>
         <TextArea
           placeholder="Paste the client's email, chat message or call notes"
-          value={draft}
+          key={`log-${boxKey}`}
           onChange={(e) => setDraft(e.target.value)}
           minimumRows={3}
           maxLength={6000}

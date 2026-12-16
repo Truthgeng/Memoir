@@ -205,15 +205,20 @@ export async function checkDraft(draft, points) {
   try {
     const out = await askJson(
       `A creative team wrote a DRAFT (a plan, script, brief or description of a deliverable) for a client. Check it against what the CLIENT ASKED FOR.
-For each client point that the draft clearly breaks, ignores or goes against, return verdict "breaks". For points the draft clearly follows, return "follows". Skip points the draft doesn't touch.
-"reason" is one short sentence naming the exact part of the draft. Return {"results":[{"n":1,"verdict":"breaks","reason":"..."}]}.`,
+First decide what kind of deliverable the draft is (video, poster, post, copy...). Skip every client point that doesn't apply to that kind of deliverable (e.g. a poster rule for a video).
+For each point that applies:
+- "breaks": the draft clearly does the opposite of what the client asked (e.g. client: never the white logo, draft: white logo).
+- "missing": the point applies to this deliverable but the draft doesn't mention it.
+- "follows": the draft clearly does what the client asked.
+Skip points you can't judge. "reason" is one short sentence naming the exact part of the draft.
+Return {"results":[{"n":1,"verdict":"breaks","reason":"..."}]}.`,
       `DRAFT:\n"""\n${String(draft).slice(0, 5000)}\n"""\n\nCLIENT ASKED FOR:\n${points.map((p, j) => `${j + 1}. ${p.text}`).join('\n')}`,
     );
     const results = [];
     for (const r of out.results || []) {
       const j = Number(r.n) - 1;
       if (!Number.isInteger(j) || !points[j]) continue;
-      if (r.verdict !== 'breaks' && r.verdict !== 'follows') continue;
+      if (!['breaks', 'missing', 'follows'].includes(r.verdict)) continue;
       results.push({ j, verdict: r.verdict, reason: clean(r.reason).slice(0, 240) });
     }
     return { results, ai: true };

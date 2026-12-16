@@ -246,6 +246,7 @@ export async function checkDraftAction(payload) {
       checkedAgainst: `${r.checked} things the client asked for`,
       aiChecked: r.ai,
       breaks: r.breaks.map((pt) => brief(pt, { why: pt.why })),
+      notMentioned: (r.missing || []).map((pt) => brief(pt, { why: pt.why })),
       follows: r.follows.map((pt) => brief(pt, { why: pt.why })),
     };
   });
