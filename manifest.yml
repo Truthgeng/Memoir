@@ -1,0 +1,174 @@
+modules:
+  rovo:agent:
+    - key: client-memory-agent
+      name: Client Memory
+      description: Remembers everything each client told your team, briefs new work with what they always ask for, and catches feedback that contradicts or repeats earlier feedback.
+      prompt: resource:agent-prompts;agent.md
+      conversationStarters:
+        - What does this client always ask for?
+        - What did the client say about the logo?
+        - Check this script against the client's feedback
+        - What should I remember for this deliverable?
+      actions:
+        - client-profile
+        - find-client-feedback
+        - check-draft-against-client
+        - check-deliverable
+        - log-client-feedback
+
+  action:
+    - key: client-profile
+      name: Client profile
+      function: action-profile
+      actionVerb: GET
+      description: Returns everything a client always wants (standing preferences by topic), their recent one-off requests and any feedback clashes waiting for a decision.
+      inputs:
+        client:
+          title: Client
+          type: string
+          required: false
+          description: The client's name or Jira project key. Leave empty to use the current project.
+    - key: find-client-feedback
+      name: Find client feedback
+      function: action-find
+      actionVerb: GET
+      description: Finds what a client said about a topic across all their deliverables, in date order, with links.
+      inputs:
+        client:
+          title: Client
+          type: string
+          required: false
+          description: The client's name or Jira project key. Leave empty to use the current project.
+        topic:
+          title: Topic
+          type: string
+          required: false
+          description: What to look for, in a few words, e.g. "logo", "music volume", "captions".
+    - key: check-draft-against-client
+      name: Check a draft against client feedback
+      function: action-check-draft
+      actionVerb: GET
+      description: Checks a script, plan, storyboard or brief against everything the client asked for, and lists what it breaks and what it follows.
+      inputs:
+        client:
+          title: Client
+          type: string
+          required: false
+          description: The client's name or Jira project key. Leave empty to use the current project.
+        draft:
+          title: Draft
+          type: string
+          required: true
+          description: The draft text to check.
+    - key: check-deliverable
+      name: Check a deliverable
+      function: action-check-issue
+      actionVerb: GET
+      description: For one Jira issue (a deliverable), returns the client's preferences that apply to it, the feedback so far by round, and open clashes.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: The Jira issue key, e.g. ACME-12. Leave empty to use the issue the user is looking at.
+    - key: log-client-feedback
+      name: Log client feedback
+      function: action-log
+      actionVerb: CREATE
+      description: Saves new feedback from a client on a deliverable, splits it into points, and reports anything that contradicts or repeats what the client said before.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: The Jira issue the feedback is about. Leave empty to use the issue the user is looking at.
+        feedback:
+          title: Feedback
+          type: string
+          required: true
+          description: What the client said, in their words.
+
+  jira:issuePanel:
+    - key: client-memory-panel
+      title: Client Memory
+      resource: panel
+      render: native
+      resolver:
+        function: ui-resolver
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  jira:projectPage:
+    - key: client-memory-profile
+      title: Client Memory
+      resource: profile
+      render: native
+      resolver:
+        function: ui-resolver
+
+  trigger:
+    - key: issue-created
+      function: on-issue-created
+      events:
+        - avi:jira:created:issue
+      filter:
+        ignoreSelf: true
+    - key: comment-added
+      function: on-comment
+      events:
+        - avi:jira:commented:issue
+        - avi:jira:updated:comment
+      filter:
+        ignoreSelf: true
+    - key: page-changed
+      function: on-page
+      events:
+        - avi:confluence:created:page
+        - avi:confluence:updated:page
+
+  llm:
+    - key: client-memory-llm
+      model:
+        - claude
+
+  function:
+    - key: ui-resolver
+      handler: index.handler
+      timeoutSeconds: 25
+    - key: on-issue-created
+      handler: index.onIssueCreated
+    - key: on-comment
+      handler: index.onComment
+    - key: on-page
+      handler: index.onPage
+    - key: action-profile
+      handler: index.clientProfileAction
+    - key: action-find
+      handler: index.findFeedbackAction
+    - key: action-check-draft
+      handler: index.checkDraftAction
+    - key: action-check-issue
+      handler: index.checkIssueAction
+    - key: action-log
+      handler: index.logFeedbackAction
+
+resources:
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: profile
+    path: src/frontend/profile.jsx
+  - key: agent-prompts
+    path: prompts
+
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:page:confluence
+    - read:label:confluence
+
+app:
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register

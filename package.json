@@ -1,0 +1,24 @@
+{
+  "name": "client-memory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Client Memory: a Forge app and Rovo agent that remembers everything each client told your team and catches feedback that contradicts or repeats it.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "lint": "forge lint",
+    "deploy": "forge deploy"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/bridge": "^7.5.1",
+    "@forge/kvs": "^2.1.5",
+    "@forge/llm": "^1.1.2",
+    "@forge/react": "^12.6.2",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

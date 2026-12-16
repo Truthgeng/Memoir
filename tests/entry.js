@@ -1,0 +1,10 @@
+import * as index from '../src/index';
+import * as core from '../src/lib/core';
+import * as store from '../src/lib/store';
+import * as adfLib from '../src/lib/adf';
+import * as ai from '../src/lib/ai';
+import * as api from './mocks/api';
+import * as llm from './mocks/llm';
+import { __store as kvsStore } from './mocks/kvs';
+export const resolverDefs = index.handler;
+export { index, core, store, adfLib, ai, api, llm, kvsStore };
