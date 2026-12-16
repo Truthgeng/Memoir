@@ -149,7 +149,6 @@ modules:
   function:
     - key: ui-resolver
       handler: index.handler
-      timeoutSeconds: 25
     - key: on-issue-created
       handler: index.onIssueCreated
     - key: on-comment
@@ -183,6 +182,7 @@ permissions:
     - read:jira-user
     - read:page:confluence
     - read:label:confluence
+    - read:confluence-content.summary
 
 app:
   runtime:
