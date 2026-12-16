@@ -81,7 +81,8 @@ export async function extractPoints(raw, { clientName, deliverable } = {}) {
 Rules:
 - One point per request or opinion. Rewrite each as a short, self-contained instruction in plain words, e.g. "Make the logo bigger on the end card."
 - Keep the client's meaning exactly. Don't add requests they didn't make. Skip greetings, thanks and small talk.
-- "kind": "standing" if it applies to all future work for this client (they say always, never, in general, or it is a brand rule); otherwise "request" (about this deliverable only).
+- Write from the client's side: when they say "our logo", "our brand green" or "our own photos", keep "our" (it means the client's), never "your".
+- "kind": "standing" if it applies to all future work for this client: they say always, never, every, from now on or in general, OR it is about their brand identity (brand colours, logo versions, fonts, tone of voice, brand photos). Otherwise "request" (about this deliverable only).
 - "topic": one of ${TOPICS.join(', ')}.
 Return {"points":[{"text":"...","kind":"request","topic":"logo"}]}. Return {"points":[]} if there is no feedback.`,
       `${deliverable ? `DELIVERABLE: ${deliverable}\n` : ''}FEEDBACK:\n"""\n${text}\n"""`,
@@ -174,7 +175,7 @@ export async function relevantPreferences(work, standing) {
   try {
     const out = await askJson(
       `A creative team is starting WORK for a client. Pick which of the client's PREFERENCES the team must keep in mind for this work.
-Include a preference if it plausibly applies to this kind of deliverable. Leave out ones that clearly don't (e.g. music rules for a printed poster).
+Include every preference that could apply to this kind of deliverable. Brand rules (logo versions, brand colours, fonts, tone, imagery) apply to almost all visual work, so include them unless the work clearly has no such element. Leave out only ones that clearly can't apply (e.g. music or caption rules for a printed poster). When in doubt, include it.
 "reason" is a few words on why it applies. Return {"picks":[{"n":2,"reason":"..."}]}.`,
       `WORK:\n"""\n${String(work).slice(0, 3000)}\n"""\n\nPREFERENCES:\n${standing.map((p, j) => `${j + 1}. ${p.text}`).join('\n')}`,
       600,
