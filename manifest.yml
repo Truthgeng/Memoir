@@ -2,7 +2,9 @@ modules:
   rovo:agent:
     - key: client-memory-agent
       name: Client Memory
-      description: Remembers everything each client told your team, briefs new work with what they always ask for, and catches feedback that contradicts or repeats earlier feedback.
+      description: Remembers everything each client told your team, briefs new work
+        with what they always ask for, and catches feedback that contradicts or
+        repeats earlier feedback.
       prompt: resource:agent-prompts;agent.md
       conversationStarters:
         - What does this client always ask for?
@@ -21,40 +23,48 @@ modules:
       name: Client profile
       function: action-profile
       actionVerb: GET
-      description: Returns everything a client always wants (standing preferences by topic), their recent one-off requests and any feedback clashes waiting for a decision.
+      description: Returns everything a client always wants (standing preferences by
+        topic), their recent one-off requests and any feedback clashes waiting
+        for a decision.
       inputs:
         client:
           title: Client
           type: string
           required: false
-          description: The client's name or Jira project key. Leave empty to use the current project.
+          description: The client's name or Jira project key. Leave empty to use the
+            current project.
     - key: find-client-feedback
       name: Find client feedback
       function: action-find
       actionVerb: GET
-      description: Finds what a client said about a topic across all their deliverables, in date order, with links.
+      description: Finds what a client said about a topic across all their
+        deliverables, in date order, with links.
       inputs:
         client:
           title: Client
           type: string
           required: false
-          description: The client's name or Jira project key. Leave empty to use the current project.
+          description: The client's name or Jira project key. Leave empty to use the
+            current project.
         topic:
           title: Topic
           type: string
           required: false
-          description: What to look for, in a few words, e.g. "logo", "music volume", "captions".
+          description: What to look for, in a few words, e.g. "logo", "music volume",
+            "captions".
     - key: check-draft-against-client
       name: Check a draft against client feedback
       function: action-check-draft
       actionVerb: GET
-      description: Checks a script, plan, storyboard or brief against everything the client asked for, and lists what it breaks and what it follows.
+      description: Checks a script, plan, storyboard or brief against everything the
+        client asked for, and lists what it breaks and what it follows.
       inputs:
         client:
           title: Client
           type: string
           required: false
-          description: The client's name or Jira project key. Leave empty to use the current project.
+          description: The client's name or Jira project key. Leave empty to use the
+            current project.
         draft:
           title: Draft
           type: string
@@ -64,24 +74,30 @@ modules:
       name: Check a deliverable
       function: action-check-issue
       actionVerb: GET
-      description: For one Jira issue (a deliverable), returns the client's preferences that apply to it, the feedback so far by round, and open clashes.
+      description: For one Jira issue (a deliverable), returns the client's
+        preferences that apply to it, the feedback so far by round, and open
+        clashes.
       inputs:
         issueKey:
           title: Issue key
           type: string
           required: false
-          description: The Jira issue key, e.g. ACME-12. Leave empty to use the issue the user is looking at.
+          description: The Jira issue key, e.g. ACME-12. Leave empty to use the issue the
+            user is looking at.
     - key: log-client-feedback
       name: Log client feedback
       function: action-log
       actionVerb: CREATE
-      description: Saves new feedback from a client on a deliverable, splits it into points, and reports anything that contradicts or repeats what the client said before.
+      description: Saves new feedback from a client on a deliverable, splits it into
+        points, and reports anything that contradicts or repeats what the client
+        said before.
       inputs:
         issueKey:
           title: Issue key
           type: string
           required: false
-          description: The Jira issue the feedback is about. Leave empty to use the issue the user is looking at.
+          description: The Jira issue the feedback is about. Leave empty to use the issue
+            the user is looking at.
         feedback:
           title: Feedback
           type: string
@@ -171,4 +187,4 @@ permissions:
 app:
   runtime:
     name: nodejs24.x
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register
+  id: ari:cloud:ecosystem::app/05774bf4-036d-43ff-8e99-b6fc801fb408
